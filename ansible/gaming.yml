@@ -148,7 +148,7 @@
 
     - name: Gaming | Install Faugus launcher
       apt:
-        deb: "{{ (_faugus_release.json.assets | selectattr('content_type', 'eq', 'application/vnd.debian.binary-package') | first).browser_download_url }}"
+        deb: "{{ (_faugus_release.json.assets | selectattr('name', 'regex', '\\.deb$') | first).browser_download_url }}"
       become: yes
 
     - name: Gaming | Get Nvidia GPU exporter release info
