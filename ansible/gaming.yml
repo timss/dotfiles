@@ -73,6 +73,7 @@
         types: deb
         suites: xenial
         components: main
+        architectures: amd64
       become: yes
 
     - name: Gaming | Check if multi-arch is configured
