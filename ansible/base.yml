@@ -107,6 +107,8 @@
           - datamash
           - dateutils
           - dfc
+          - "{{ 'dysk' if ((ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int >= 26)
+                       or  (ansible_distribution == 'Debian' and ansible_distribution_major_version | int >= 13)) }}"
           - ethtool
           - fatrace
           - fish
@@ -151,7 +153,9 @@
           - python3-pygments
           - python3-venv
           - qalc
-          - screenfetch
+          - "{{ 'fastfetch' if ((ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int >= 26)
+                            or  (ansible_distribution == 'Debian' and ansible_distribution_major_version | int >= 13))
+            else 'screenfetch' }}"
           - smartmontools
           - socat
           - sshpass
@@ -160,8 +164,8 @@
           - tcpdump
           - telnet
           - "{{ 'tealdeer' if ((ansible_distribution == 'Ubuntu' and ansible_distribution_major_version | int >= 24)
-                            or (ansible_distribution == 'Debian' and ansible_distribution_major_version | int >= 12))
-            else 'tldr') }}"
+                           or  (ansible_distribution == 'Debian' and ansible_distribution_major_version | int >= 12))
+            else 'tldr' }}"
           - tmux
           - traceroute
           - tree
