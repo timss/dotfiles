@@ -48,7 +48,7 @@
           replace:
             path: "{{ _deb822_repo.stat.path }}"
             regexp: '^Components: main$'
-            replace: '^Components: main contrib non-free non-free-firmware'
+            replace: 'Components: main contrib non-free non-free-firmware'
             backup: yes
           become: yes
           register: _deb_repo_sources
