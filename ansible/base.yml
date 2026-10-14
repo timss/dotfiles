@@ -311,6 +311,5 @@
         - git-delta
         - jless
         - ripgrep
-        - "--git https://github.com/astral-sh/uv.git uv"
 
 # vim: ft=yaml.ansible
