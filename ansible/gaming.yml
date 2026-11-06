@@ -190,3 +190,21 @@
           Icon=folder-chart-symbolic
           Type=Application
           Categories=Game;
+
+    - name: Gaming | Install TSM Desktop Application
+      get_url:
+        url: https://desktop-backend.tradeskillmaster.com/app-downloads/linux
+        dest: "{{ ansible_env.HOME }}/downloads/"
+        mode: '0755'
+      register: _tsm_desktop_binary
+
+    - name: Gaming | Add TSM Desktop Application desktop entry
+      copy:
+        dest: "{{ ansible_env.HOME }}/.local/share/applications/tsm_desktop.desktop"
+        content: |
+          [Desktop Entry]
+          Name=TSM Desktop Application
+          Exec={{ _tsm_desktop_binary.dest }}
+          Icon=folder-chart-symbolic
+          Type=Application
+          Categories=Game;
