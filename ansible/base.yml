@@ -145,6 +145,7 @@
           - openssl
           - parallel
           - plocate
+          - progress
           - pv
           - python3-apt
           - python3-bashate
